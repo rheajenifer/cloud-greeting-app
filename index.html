@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cloud App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef4fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+      width: min(90%, 380px);
+    }
+    input, button {
+      padding: 11px;
+      margin-top: 12px;
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    button {
+      background: #245b9e;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #greeting {
+      font-weight: bold;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Welcome to My Cloud App</h1>
+    <form id="nameForm">
+      <label for="studentName">Enter your name:</label>
+      <input type="text" id="studentName" placeholder="Your name" required>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="greeting" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("nameForm");
+    const nameInput = document.getElementById("studentName");
+    const greeting = document.getElementById("greeting");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      if (name !== "") {
+        greeting.textContent = `Hello, ${name}!`;
+      }
+    });
+  </script>
+</body>
+</html>
